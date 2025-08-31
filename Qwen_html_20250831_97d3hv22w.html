@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AJ News - Todo sobre Argentinos Juniors</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #003366;
+      color: white;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 15px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 2px solid #fff;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header img {
+      width: 40px;
+      height: 40px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .notification {
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      margin: 20px 0;
+      padding: 12px 15px;
+      border-radius: 25px;
+      border: none;
+      width: 100%;
+      font-size: 1rem;
+      background: #002244;
+      color: white;
+      border: 1px solid #0055aa;
+    }
+
+    .search-bar::placeholder {
+      color: #ccc;
+    }
+
+    /* Hero Banner */
+    .hero {
+      width: 100%;
+      height: 200px;
+      background: url('https://via.placeholder.com/900x200/003366/ffffff?text=Argentinos+Juniors') no-repeat center center;
+      background-size: cover;
+      border-radius: 10px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+    }
+
+    .hero h2 {
+      position: relative;
+      z-index: 2;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .hero span {
+      position: relative;
+      z-index: 2;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .trending {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff0000;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    /* News Cards */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .card {
+      background: #002244;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .source {
+      font-size: 0.85rem;
+      color: #ccc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .category {
+      background: #ffcc00;
+      color: #003366;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      color: #ccc;
+      font-size: 1.2rem;
+    }
+
+    /* Loader */
+    .loader {
+      text-align: center;
+      padding: 20px;
+      font-size: 1.2rem;
+      color: #ccc;
+    }
+
+    /* Error */
+    .error {
+      color: #ff6666;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #002244;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-item {
+      text-align: center;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .nav-item i {
+      font-size: 1.3rem;
+      display: block;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <img src="https://via.placeholder.com/40/ffffff/003366?text=AJ" alt="Logo AJ">
+        <h1>AJ News</h1>
+      </div>
+      <span class="notification">🔔</span>
+    </header>
+
+    <!-- Search Bar -->
+    <input type="text" class="search-bar" placeholder="Buscar noticias, jugadores o temas...">
+
+    <!-- Hero Banner -->
+    <div class="hero">
+      <div class="trending">🔥 EN VIVO</div>
+      <h2>Seguí el minuto a minuto del partido de hoy</h2>
+      <span>Actualizado en tiempo real</span>
+    </div>
+
+    <!-- News List -->
+    <div id="news-list" class="news-list">
+      <!-- Las noticias se cargarán aquí con JavaScript -->
+      <div class="loader">Cargando noticias sobre Argentinos Juniors...</div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item">
+      <i class="material-icons">home</i>
+      <span>Inicio</span>
+    </div>
+    <div class="nav-item">
+      <i class="material-icons">event</i>
+      <span>Partidos</span>
+    </div>
+    <div class="nav-item">
+      <i class="material-icons">group</i>
+      <span>Plantel</span>
+    </div>
+    <div class="nav-item">
+      <i class="material-icons">notifications</i>
+      <span>Alertas</span>
+    </div>
+    <div class="nav-item">
+      <i class="material-icons">star</i>
+      <span>Favoritos</span>
+    </div>
+  </div>
+
+  <script>
+    // 🔑 PON TU API KEY DE NEWSAPI AQUÍ
+    const API_KEY = '2ae9affa7a81421384ebfd5ee28e5b28';  // 👈 Reemplaza con tu clave real
+
+    // Palabras clave para buscar noticias sobre Argentinos Juniors
+    const query = encodeURIComponent('Argentinos Juniors OR "El Bicho" OR "Argentinos Jrs"');
+
+    // URL de la API
+    const url = `https://newsapi.org/v2/everything?q=${query}&language=es&sortBy=publishedAt&pageSize=10&apiKey=${API_KEY}`;
+
+    // Elemento donde se mostrarán las noticias
+    const newsList = document.getElementById('news-list');
+
+    // Cargar noticias al iniciar
+    window.onload = () => {
+      fetch(url)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Error en la red o límite de solicitudes');
+          }
+          return response.json();
+        })
+        .then(data => {
+          newsList.innerHTML = ''; // Limpiar loader
+
+          if (data.articles.length === 0) {
+            newsList.innerHTML = '<div class="error">No se encontraron noticias sobre Argentinos Juniors.</div>';
+            return;
+          }
+
+          // Mostrar las primeras 5 noticias
+          data.articles.slice(0, 5).forEach(article => {
+            const imgUrl = article.urlToImage || 'https://via.placeholder.com/900x150/333/999?text=Noticia+sin+imagen';
+            const title = article.title || 'Sin título';
+            const source = article.source.name || 'Fuente desconocida';
+            const publishedAt = new Date(article.publishedAt).toLocaleDateString();
+
+            const articleElement = `
+              <div class="card">
+                <img src="${imgUrl}" alt="Noticia" onerror="this.src='https://via.placeholder.com/900x150/333/999?text=Imagen+no+disponible'">
+                <div class="card-content">
+                  <h3>${title}</h3>
+                  <div class="source">
+                    <span>Fuente: ${source} | ${publishedAt}</span>
+                    <span class="category">Noticia</span>
+                  </div>
+                  <div class="actions">
+                    <span>❤️</span>
+                    <a href="${article.url}" target="_blank" style="color: inherit; text-decoration: none;">📤</a>
+                  </div>
+                </div>
+              </div>
+            `;
+            newsList.innerHTML += articleElement;
+          });
+        })
+        .catch(error => {
+          newsList.innerHTML = `
+            <div class="error">
+              No se pudieron cargar las noticias.<br>
+              ${error.message}<br>
+              Verifica tu API Key o conexión.
+            </div>
+          `;
+          console.error('Error al cargar noticias:', error);
+        });
+    };
+  </script>
+
+</body>
+</html>
